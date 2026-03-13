@@ -15,11 +15,13 @@ document.addEventListener('DOMContentLoaded', () => {
   initPreloader();
   initTypingEffect();
   initGlowCards();
+  initCursorGlow();
+  initMobileMenu();
 });
 
 /* ===== SCROLL REVEAL ANIMATIONS ===== */
 function initScrollReveal() {
-  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .fade-up-on-scroll');
+  const revealElements = document.querySelectorAll('.reveal, .reveal-up, .reveal-left, .reveal-right, .reveal-scale, .fade-up-on-scroll');
   
   const observerOptions = {
     root: null,
@@ -515,6 +517,70 @@ function initScrollAnimations() {
   }, { threshold: 0.1 });
   
   elements.forEach(el => observer.observe(el));
+}
+
+/* ===== CURSOR GLOW TRACKING ===== */
+function initCursorGlow() {
+  const cursorGlow = document.querySelector('.cursor-glow');
+  
+  if (!cursorGlow) return;
+  
+  // Only enable on desktop
+  if (window.innerWidth < 1024) {
+    cursorGlow.style.display = 'none';
+    return;
+  }
+  
+  document.addEventListener('mousemove', (e) => {
+    requestAnimationFrame(() => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+  });
+  
+  document.addEventListener('mouseenter', () => {
+    cursorGlow.style.opacity = '1';
+  });
+  
+  document.addEventListener('mouseleave', () => {
+    cursorGlow.style.opacity = '0';
+  });
+}
+
+/* ===== MOBILE MENU ===== */
+function initMobileMenu() {
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobileMenu = document.querySelector('.mobile-menu');
+  const navbar = document.querySelector('.navbar');
+  
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      mobileMenu.classList.toggle('active');
+      document.body.classList.toggle('menu-open');
+    });
+    
+    // Close menu when clicking a link
+    const mobileLinks = mobileMenu.querySelectorAll('.mobile-link');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        mobileMenu.classList.remove('active');
+        document.body.classList.remove('menu-open');
+      });
+    });
+  }
+  
+  // Navbar scroll effect
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  }
 }
 
 // Initialize scroll progress
