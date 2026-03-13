@@ -1,1408 +1,1659 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head><!-- Google Tag Manager -->
-  <script>(function (w, d, s, l, i) {
-      w[l] = w[l] || []; w[l].push({
-        'gtm.start':
-          new Date().getTime(), event: 'gtm.js'
-      }); var f = d.getElementsByTagName(s)[0],
-        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
-          'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
-    })(window, document, 'script', 'dataLayer', 'GTM-NWNLZQPK');</script>
+<head>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NWNLZQPK');</script>
   <!-- End Google Tag Manager -->
-  <meta name="description"
-    content="Fusion Interpreter is a top-rated marketing agency helping brands grow with smart strategies and advertising. Discover Fusion Interpreter today!">
+  
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fusion Interpreter</title>
-
-  <!-- 
-    - favicon
-  -->
- 
-  <!-- 
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
-
-  <!-- 
-    - google font link
-  -->
+  <meta name="description" content="Fusion Interpreter is a top-rated marketing agency helping brands grow with smart strategies and advertising. Discover Fusion Interpreter today!">
+  <title>Fusion Interpreter | Performance Marketing Agency</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="48x48" href="https://fusioninterpreter.com/favicon.io.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="https://fusioninterpreter.com/favcon.io.png">
+  <link rel="shortcut icon" href="https://fusioninterpreter.com/favicon.io" type="image/x-icon">
+  
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Futuristic CSS -->
+  <link rel="stylesheet" href="./assets/css/futuristic.css">
+  
+  <!-- Page Specific Styles -->
+  <style>
+    /* Preloader */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.5s, visibility 0.5s;
+    }
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .preloader-content {
+      text-align: center;
+    }
+    .preloader-logo {
+      width: 100px;
+      margin-bottom: 30px;
+      animation: pulse 2s infinite;
+    }
+    .preloader-bar {
+      width: 200px;
+      height: 3px;
+      background: var(--glass-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .preloader-progress {
+      height: 100%;
+      background: var(--gradient-primary);
+      animation: loading 1.5s ease-in-out infinite;
+    }
+    @keyframes loading {
+      0% { width: 0; margin-left: 0; }
+      50% { width: 100%; margin-left: 0; }
+      100% { width: 0; margin-left: 100%; }
+    }
 
-  <!-- 
-    - preload images
-  -->
-  <link rel="preload" as="image" href="./assets/images/hero-banner.png">
-
-</head>
-<link rel="icon" type="image/png" sizes="48x48" href="https://fusioninterpreter.com/favicon.io.png">
-<link rel="icon" type="image/png" sizes="96x96" href="https://fusioninterpreter.com/favcon.io.png">
-<link rel="shortcut icon" href="https://fusioninterpreter.com/favicon.io" type="image/x-icon">
-
-<body id="top"><!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NWNLZQPK" height="0" width="0"
-      style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-
-  <!-- 
-    - #HEADER
-  -->
-
-   <header class="header" data-header>
-    <div class="container">
-
-     
-    <img src="assets/images/logo(final)-Photoroom.png" alt="Fusion Interpreter Logo" class="logo-img" />
-
-      <nav class="navbar" data-navbar>
-
-        <div class="wrapper">
-            <!-- <img src="assets/images/logo(final)-Photoroom.png" alt="Fusion Interpreter Logo" class="logo-img" /> -->
-
-          <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
-            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
-          </button>
-        </div>
-
-        <ul class="navbar-list">
-
+    /* Hero Section Enhanced */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding-top: 100px;
+      overflow: hidden;
+    }
     
-
-          <li class="navbar-item">
-            <a href="#service" class="navbar-link" data-nav-link>Services</a>
-          </li>
-
-          <li class="navbar-item">
-            <a href="#feature" class="navbar-link" data-nav-link>Features</a>
-          </li>
-
-            <li class="navbar-item">
-            <a href="#our-process" class="navbar-link" data-nav-link>Our Stratergy</a>
-          </li>
-
-          <li class="navbar-item">
-            <a href="#newsletter" class="navbar-link" data-nav-link>Contact Us</a>
-          </li>
-
-<li class="navbar-item">
-            <a href="#T-shirt" class="navbar-link" data-nav-link>T-shirt</a>
-          </li>
-
-        </ul>
-
-      </nav>
-
-      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
-        <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
-      </button>
-
-      <!-- <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="btn btn-primary has-before has-after">Let’s Connect and Build
-        something great!</a> -->
+    .hero-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-padding);
+    }
     
- <button class="cta-animate client-access-button" onclick="location.href='contact-us'">Hire Us!</button>
-    </div>
-  </header>
-<!-- 
-  <header class="header" data-header>
-    <div class="container">
-
-      <img src="assets/images/logo(final)-Photoroom.png" alt="Fusion Interpreter Logo" class="logo-img" />
-
-
-
-      <nav class="navbar" data-navbar>
-
-        <div class="wrapper">
-          <img class="logo-img" src="assets/images/logo(final)-Photoroom.png">
-
-          <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
-            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
-          </button>
-        </div>
-
-        <ul class="navbar-list">
-
-
-
-          <li class="navbar-item">
-            <a href="#service" class="navbar-link" data-nav-link>Services</a>
-          </li>
-
-          <li class="navbar-item">
-            <a href="#feature" class="navbar-link" data-nav-link>Features</a>
-          </li>
-
-
-          <li class="navbar-item">
-            <a href="#our-process" class="navbar-link" data-nav-link>Our Process</a>
-          </li>
-                    <li class="navbar-item">
-            <a href="#contact-us" class="navbar-link" data-nav-link>Contact Us</a>
-          </li>
-         
-
-          <li class="navbar-item">
-            <a href="#T-shirt and Book" class="navbar-link" data-nav-link>T-shirt</a>
-          </li>
-        </ul>
-
-      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
-        <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
-      </button>
-
-     
-<div class="overlay cta-animate" data-nav-toggler data-overlay></div>
- <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="cta-animate client-access-button">Hire Us!</a>
-
-
-    </div>
-  </header> -->
-<!-- 
-  <header class="header" data-header>
-  <div class="container">
-
-    <img src="assets/images/logo(final)-Photoroom.png" alt="Fusion Interpreter Logo" class="logo-img" />
-
-    <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
-      <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
-    </button>
-
-    <nav class="navbar" data-navbar>
-      <div class="wrapper">
-        <img class="logo-img" src="assets/images/logo(final)-Photoroom.png" />
-
-        <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
-          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
-        </button>
-      </div>
-
-      <ul class="navbar-list">
-        <li class="navbar-item"><a href="#service" class="navbar-link" data-nav-link>Services</a></li>
-        <li class="navbar-item"><a href="#feature" class="navbar-link" data-nav-link>Features</a></li>
-        <li class="navbar-item"><a href="#our-process" class="navbar-link" data-nav-link>Our Process</a></li>
-        <li class="navbar-item"><a href="#contact-us" class="navbar-link" data-nav-link>Contact Us</a></li>
-        <li class="navbar-item"><a href="#T-shirt and Book" class="navbar-link" data-nav-link>T-shirt</a></li>
-      </ul>
-    </nav>
-
-  </div>
-</header> -->
-
-
-
-
-
-
-  <main>
-    <article>
-
-      <!-- 
-        - #HERO
-      -->
-
-      <section class="section hero" id="home" aria-label="hero">
-        <div class="container">
-
-          <div class="fade-in-up fade-delay-1" class="hero-content">
-
-            <h1 style="opacity: 0; animation: fadeInUp 1s ease-out forwards; animation-delay: 0.3s;" class="h1 hero-title">
-              Fusion Interpreter
-
-              <span style="animation: fadeIn 1s ease forwards;" class="has-before hi">A Performance marketing agency</span>
-            </h1>
-
-            <p style="animation: slideUp 0.8s ease forwards;" class="hero-text">
-              We help businesses build strong brands, increase conversions,
-              and dominate their industry with data-driven marketing strategies.
-            </p>
-
- <button class="cool-button" onclick="location.href='contact-us'">Let's connect to build
-              something great!</button>
-           
-              <ul class="social-list" style="margin-top: 20px;">
-                <li>
-                  <a href="https://www.instagram.com/fusion_interpreter/ " class="social-link"
-                    style="--color: hsl(304, 100%, 50%);">
-                    <ion-icon name="logo-instagram"></ion-icon>
-
-                    <span class="span">Instagram</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.youtube.com/@Fusion_Interpreter" class="social-link"
-                    style="--color: hsl(0, 92%, 50%);">
-                    <ion-icon name="logo-youtube"></ion-icon>
-
-                    <span class="span">Youtube</span>
-                  </a>
-                </li>
-
-                <li>
-                  <a href="https://www.linkedin.com/company/fusion-interpreter153/ " class="social-link"
-                    style="--color: hsl(203, 89%, 53%);">
-                    <ion-icon name="logo-linkedin"></ion-icon>
-
-                    <span class="span">Linkedin</span>
-                  </a>
-                </li>
-
-              </ul>
-
-          </div>
-
-          <figure class="hero-banner">
-            <img class="slide-in-right" style="max-width: 100%; border-radius: 10px;" src="./assets/images/hero-banner.png" width="794" height="637" alt="hero banner" class="w-100">
-          </figure>
-
-        </div>
-      </section>
-
-<style>
-  .btn.btn-primary:hover {
-  background-color: #ff5722; /* example: bright orange */
-  color: white; /* ensure text stays readable */
-  transition: background-color 0.3s ease;
-}
-
-  .logo-img {
-  opacity: 0;
-  transform: translateX(-100px);
-  animation: slideInFromLeft 1s ease-out forwards;
-  animation-delay: 0.3s;
-}
-
-@keyframes slideInFromLeft {
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.cta-animate {
-  opacity: 0;
-  transform: translateX(100px) scale(0.9); /* Start 100px right and slightly smaller */
-  animation: slideInFromRight 1s ease-out forwards;
-  animation-delay: 0.3s;
-}
-
-@keyframes slideInFromRight {
-  to {
-    opacity: 1;
-    transform: translateX(0) scale(1); /* Move to normal position and scale */
-  }
-}
-.navbar-cta-btn {
-  position: relative;
-  display: inline-block;
-  padding: 10px 22px;
-  font-weight: 600;
-  font-size: 16px;
-  color: white;
-  background: linear-gradient(135deg, #6e8efb, #a777e3);
-  border-radius: 25px;
-  text-decoration: none;
-  opacity: 0;
-  transform: translateX(100px);
-  animation: slideInFromRight 1s ease forwards;
-  animation-delay: 0.3s;
-  transition: color 0.3s ease;
-  white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(110, 142, 251, 0.4);
-  overflow: hidden;
-}
-
-/* The animated underline */
-.navbar-cta-btn::after {
-  content: '';
-  position: absolute;
-  bottom: 6px;           /* distance from bottom of button */
-  left: 0;
-  height: 3px;
-  width: 0;
-  background: white;
-  border-radius: 2px;
-  transition: width 0.4s ease;
-}
-
-/* On hover, the underline expands left to right */
-.navbar-cta-btn:hover::after {
-  width: 100%;
-}
-
-/* Optional: change text color on hover */
-.navbar-cta-btn:hover {
-  color: #fff;
-  /* keep the background gradient or adjust if you want */
-}
-
-@keyframes slideInFromRight {
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-
-
-  .cool-button {
-  display: inline-block;
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: bold;
-  color: white;
-  background: linear-gradient(135deg, #6e8efb, #a777e3);
-  border: none;
-  border-radius: 12px;
-  text-decoration: none;
-  transition: all 0.4s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.cool-button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: rgba(255,255,255,0.2);
-  transform: skewX(-30deg);
-  transition: left 0.5s ease;
-}
-
-.cool-button:hover::before {
-  left: 100%;
-}
-
-.cool-button:hover {
-  transform: scale(1.05) rotate(-1deg);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-.cool-button {
-  display: inline-block;
-  padding: 12px 24px;
-  font-size: 16px;
-  font-weight: bold;
-  color: white;
-  background: linear-gradient(135deg, #6e8efb, #a777e3);
-  border: none;
-  border-radius: 12px;
-  text-decoration: none;
-  opacity: 0;
-  transform: translateY(50px) scale(0.9);
-  animation: slideIn 1s ease-out forwards;
-  animation-delay: 0.3s;
-}
-
-@keyframes slideIn {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
- @media (max-width: 768px) {
-  .social-list {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: row;
-    padding: 0;
-    margin: 0 auto;
-  }
-
-  .social-list li {
-    margin: 0 10px; /* spacing between icons */
-  }
-}
-
-
-/* Animate navbar sliding down and fading in on desktop only */
-@media (min-width: 769px) {
-  .navbar {
-    opacity: 0;
-    transform: translateY(-20px);
-    animation: slideDownFadeIn 0.8s ease forwards;
-  }
-
-  .navbar-list .navbar-item {
-    opacity: 0;
-    transform: translateY(15px);
-    animation: fadeInUp 0.6s ease forwards;
-  }
-
-  .navbar-list .navbar-item:nth-child(1) { animation-delay: 0.3s; }
-  .navbar-list .navbar-item:nth-child(2) { animation-delay: 0.45s; }
-  .navbar-list .navbar-item:nth-child(3) { animation-delay: 0.6s; }
-  .navbar-list .navbar-item:nth-child(4) { animation-delay: 0.75s; }
-  .navbar-list .navbar-item:nth-child(5) { animation-delay: 0.9s; }
-}
-
-/* Keyframes remain global */
-@keyframes slideDownFadeIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.slide-in-right {
-  opacity: 0; /* start hidden */
-  animation: slideInRight 1s ease forwards;
-  animation-delay: 0.5s; /* optional delay */
-}
-
-.social-list {
-  list-style: none;
-  display: flex;
-  gap: 25px;
-  padding: 0;
-  margin: 0;
-}
-
-.social-link {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--color);
-  font-weight: 600;
-  font-size: 1.1rem;
-  text-decoration: none;
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 0.8s ease forwards;
-  transition: color 0.3s ease, transform 0.3s ease;
-}
-
-.social-link:hover {
-  color: #000; /* or darker shade */
-  transform: scale(1.1);
-}
-
-.social-list li:nth-child(1) .social-link { animation-delay: 0.2s; }
-.social-list li:nth-child(2) .social-link { animation-delay: 0.4s; }
-.social-list li:nth-child(3) .social-link { animation-delay: 0.6s; }
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.social-link ion-icon {
-  font-size: 1.8rem;
-  vertical-align: middle;
-}
-
-
-</style>
-
-
-
-      <!-- 
-        - #SERVICE
-      -->
-
-     <section class="section service" id="service" aria-label="service">
-        <div class="container">
-
-          <p class="fade-up-on-scroll section-subtitle has-before text-center">Our Services</p>
-
-          <h2 class="fade-up-on-scroll h2 section-title text-center">Managing your business with our <span class="has-before">best
-              services</span></h2>
-
-          <ul class="grid-list">
-<!-- 
-            <li class="service-card fade-in-right">
-              <div class="service-card" style="--color: 174, 77%, 50%"> -->
-
-                <!-- <div class="card-icon">
-                  <img src="./assets/images/paid advertising.jpg" width="30" height="30" loading="lazy"
-                    alt="service icon">
-                </div>
-
-                <h3 class="h3">
-                  <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="card-title">Performance Marketing</a>
-                </h3>
-                <p>
-                  Boost Your Brand with Powerful Ads! Fusion Interpreter drives visibility, engagement, and conversions
-                  with social media, and paid ads. Turn clicks into customers—partner with us today!</p>
-              </div>
-            </li> -->
-<div class="service-card" style="--color: 157, 89%, 44%">
-
-                <div class="card-icon">
-                  <img src="./assets/images/service-icon-2.png" width="30" height="30" loading="lazy" alt="service icon">
-                </div>
-
-                <h3 class="h3">
-                  <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="card-title">Web Development</a>
-                </h3>
-                <p>
-                  Reach your audience on Facebook, Instagram, and Messenger with precision-targeted Meta Ads that drive
-                  conversions, boost engagement, and maximize your ROI—where attention meets action.</p>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="service-card" style="--color: 157, 89%, 44%">
-
-                <div class="card-icon">
-                  <img src="./assets/images/meta logo.png" width="30" height="30" loading="lazy" alt="service icon">
-                </div>
-
-                <h3 class="h3">
-                  <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="card-title">Meta Marketing</a>
-                </h3>
-                <p>
-                  Reach your audience on Facebook, Instagram, and Messenger with precision-targeted Meta Ads that drive
-                  conversions, boost engagement, and maximize your ROI—where attention meets action.</p>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="service-card" style="--color: 52, 98%, 50%">
-
-                <div class="card-icon">
-                  <img src="./assets/images/linkedin logo.png" width="30" height="30" loading="lazy" alt="service icon">
-                </div>
-
-                <h3 class="h3">
-                  <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="card-title">Linkedin Advertising</a>
-                </h3>
-                <p>
-                  Elevate your brand with expert LinkedIn Marketing strategies designed for B2B success. We help you
-                  reach key decision-makers, generate high-quality leads, and build lasting brand authority.
-                </p>
-              </div>
-            </li>
-
-            <li>
-              <div class="service-card" style="--color: 210, 100%, 53%">
-
-                <div class="card-icon">
-                  <img src="./assets/images/service-icon-5.png" width="30" height="30" loading="lazy"
-                    alt="service icon">
-                </div>
-
-                <h3 class="h3">
-                  <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="card-title">Video Editing</a>
-                </h3>
-                <p>
-                  Engaging video content is key to brand storytelling. We create high-quality videos, reels, and ads
-                  that capture attention and elevate your brand’s presence.</p>
-              </div>
-            </li>
-
-
-
-          </ul>
-
-
-        <section id="cta-box-dfdskd123">
-  <div class="cta-card-dfdskd123">
-    <div class="fade-up-on-scroll cta-text-group-dfdskd123">
-      <h2>Supercharge Your Growth</h2>
-      <p>Book a free strategy session and let our experts craft a roadmap tailored to your business goals.</p>
-    </div>
-    <a href="https://meet.brevo.com/fusioninterpreter/details" class="cta-button-dfdskd123">Book Free Strategy Call</a>
-  </div>
-</section>
-
-</section>
-
-   
-<style>
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-  }
-
-  .section-card-wrapper {
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 0 20px;
-    display: flex;
-    gap: 40px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .section-card {
-    background: white;
-    border-radius: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    display: flex;
-    max-width: 550px;
-    flex: 1 1 500px;
-    overflow: hidden;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    flex-direction: row;
-  }
-
-  .section-card:hover {
-    transform: scale(1.03);
-    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
-  }
-
-  .card-graph {
-    flex: 1;
-    background: #fafafa;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
-  }
-
-  .card-graph img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 15px;
-    display: block;
-    object-fit: cover;
-  }
-
-  .card-content {
-    flex: 1;
-    padding: 30px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 0;
-  }
-
-  .card-title {
-    color: #624fdd;
-    font-size: 1.9rem;
-    margin: 0 0 12px 0;
-  }
-
-  .card-description {
-    font-size: 1.2rem;
-    line-height: 1.5;
-    margin-bottom: 20px;
-    word-wrap: break-word;
-  }
-
-  .card-buttons {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .btn-gray {
-    background: #eee;
-    border: none;
-    /* padding: 10px 18px; */
-    border-radius: 12px;
-    font-weight: 300;
-    cursor: pointer;
-    transition: background 0.3s ease;
-    white-space: nowrap;
-  }
-
-  .btn-gray:hover {
-    background: #ddd;
-  }
-.card-description {
-  font-size: 1.5rem; /* Increase this value as needed */
-  line-height: 1.6;
-  margin-bottom: 20px;
-  word-wrap: break-word;
-}
-
-/* Mobile-specific adjustment (optional if you want it even bigger on mobile) */
-@media (max-width: 768px) {
-  .card-description {
-    font-size: 1.6rem; /* Bigger font for mobile, optional */
-  }
-}
-
-  /* Mobile Responsiveness */
-  @media (max-width: 768px) {
-    .section-card-wrapper {
-      flex-direction: column;
+    .hero-content {
+      z-index: 2;
+    }
+    
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.3);
+      border-radius: 50px;
+      font-size: 0.9rem;
+      color: var(--accent-primary);
+      margin-bottom: 30px;
+      backdrop-filter: blur(10px);
+    }
+    
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent-primary);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 25px;
+      letter-spacing: -0.03em;
+    }
+    
+    .hero-title-gradient {
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.8;
+      max-width: 500px;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 50px;
+    }
+    
+    .hero-social {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .hero-social-label {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .hero-social-links {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .hero-social-link {
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 50%;
+      color: var(--text-secondary);
+      transition: all var(--transition-base);
+    }
+    
+    .hero-social-link:hover {
+      background: var(--gradient-primary);
+      border-color: transparent;
+      color: white;
+      transform: translateY(-5px);
+      box-shadow: var(--glow-primary);
+    }
+    
+    .hero-image-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .hero-image {
+      width: 100%;
+      max-width: 600px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      transition: transform var(--transition-slow);
+    }
+    
+    .hero-image-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 120%;
+      height: 120%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.3) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    
+    .hero-floating-card {
+      position: absolute;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      animation: floatElement 6s ease-in-out infinite;
+    }
+    
+    .hero-card-1 {
+      top: 20%;
+      right: -30px;
+      animation-delay: 0s;
+    }
+    
+    .hero-card-2 {
+      bottom: 20%;
+      left: -30px;
+      animation-delay: -3s;
+    }
+    
+    .floating-stat {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .floating-stat-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .floating-stat-number {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    
+    .floating-stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    
+    @media (max-width: 968px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .hero-social {
+        justify-content: center;
+      }
+      .hero-image-wrapper {
+        order: -1;
+      }
+      .hero-floating-card {
+        display: none;
+      }
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: var(--section-padding) 0;
+      position: relative;
+    }
+    
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.2);
+      border-radius: 50px;
+      font-size: 0.85rem;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 20px;
+    }
+    
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .section-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 60px;
+      line-height: 1.8;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 30px;
-      padding: 20px;
+    }
+    
+    .service-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: all var(--transition-slow);
+    }
+    
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient-primary);
+      transform: scaleX(0);
+      transition: transform var(--transition-base);
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(168, 85, 247, 0.3);
+      box-shadow: var(--glow-primary);
+    }
+    
+    .service-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+    
+    .service-icon img {
+      width: 35px;
+      height: 35px;
+      filter: brightness(0) invert(1);
+    }
+    
+    .service-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--text-primary);
+    }
+    
+    .service-description {
+      color: var(--text-secondary);
+      line-height: 1.7;
     }
 
-    .section-card {
+    /* Stats Section */
+    .stats-section {
+      padding: var(--section-padding) 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(168, 85, 247, 0.05) 50%, transparent 100%);
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 40px;
+    }
+    
+    .stat-card {
+      text-align: center;
+      padding: 50px 30px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      transition: all var(--transition-base);
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      border-color: var(--accent-primary);
+      box-shadow: var(--glow-primary);
+    }
+    
+    .stat-number {
+      font-size: clamp(3rem, 5vw, 4rem);
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Process Section */
+    .process-section {
+      padding: var(--section-padding) 0;
+      background: linear-gradient(145deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    
+    .process-content h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 25px;
+      line-height: 1.2;
+    }
+    
+    .process-content p {
+      font-size: 1.15rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+    
+    .process-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    @media (max-width: 968px) {
+      .process-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    /* Testimonials */
+    .testimonials-section {
+      padding: var(--section-padding) 0;
+    }
+    
+    .testimonial-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: 50px;
+      position: relative;
+      transition: all var(--transition-base);
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 30px;
+      left: 40px;
+      font-size: 8rem;
+      font-family: Georgia, serif;
+      color: var(--accent-primary);
+      opacity: 0.15;
+      line-height: 1;
+    }
+    
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--glow-primary);
+    }
+    
+    .testimonial-text {
+      font-size: 1.3rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .testimonial-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: var(--bg-secondary);
+      padding: 5px;
+      border: 2px solid var(--accent-primary);
+    }
+    
+    .testimonial-info h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    
+    .testimonial-info span {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: var(--section-padding) 0;
+    }
+    
+    .cta-card {
+      background: var(--gradient-glow);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: clamp(50px, 8vw, 100px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+      animation: rotate 30s linear infinite;
+    }
+    
+    .cta-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .cta-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    
+    .cta-description {
+      font-size: 1.2rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+
+    /* Why Us Section */
+    .why-us-section {
+      padding: var(--section-padding) 0;
+    }
+    
+    .why-us-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    
+    .why-us-content h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 25px;
+    }
+    
+    .why-us-content > p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.8;
+    }
+    
+    .feature-list {
+      display: flex;
       flex-direction: column;
-      max-width: 100%;
+      gap: 25px;
+    }
+    
+    .feature-item {
+      display: flex;
+      gap: 20px;
+      padding: 25px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-base);
+    }
+    
+    .feature-item:hover {
+      border-color: var(--accent-primary);
+      transform: translateX(10px);
+    }
+    
+    .feature-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    
+    .feature-icon svg {
+      width: 24px;
+      height: 24px;
+      stroke: white;
+    }
+    
+    .feature-text h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+    
+    .feature-text p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    
+    .why-us-image {
+      position: relative;
+    }
+    
+    .why-us-image img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .why-us-image-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    @media (max-width: 968px) {
+      .why-us-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+      .why-us-image {
+        order: -1;
+        text-align: center;
+      }
     }
 
-    .card-graph, .card-content {
-      padding: 20px;
+    /* Apparel Section */
+    .apparel-section {
+      padding: var(--section-padding) 0;
+      background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    }
+    
+    .apparel-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 60px;
+      overflow: hidden;
+    }
+    
+    .apparel-content h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .apparel-content p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 30px;
+      line-height: 1.8;
+    }
+    
+    @media (max-width: 768px) {
+      .apparel-card {
+        grid-template-columns: 1fr;
+        padding: 40px;
+      }
+    }
+
+    /* Gallery Section */
+    .gallery-section {
+      padding: var(--section-padding) 0;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity var(--transition-base);
+    }
+    
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    /* Video Section */
+    .video-wrapper {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      margin-bottom: 40px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--glass-border);
+      padding: 80px 0 40px;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+    
+    .footer-brand-text {
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+    
+    .footer-logo {
+      height: 50px;
+      margin-bottom: 20px;
+    }
+    
+    .footer-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 25px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-primary);
+    }
+    
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .footer-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      display: inline-block;
+    }
+    
+    .footer-link:hover {
+      color: var(--accent-primary);
+      transform: translateX(5px);
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .footer-bottom {
+      padding-top: 40px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    
+    .footer-copyright {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    @media (max-width: 968px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* Navbar Enhanced */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 20px 0;
+      transition: all var(--transition-base);
+    }
+    
+    .navbar.scrolled {
+      background: rgba(3, 0, 20, 0.9);
+      backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 15px 0;
+    }
+    
+    .navbar-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 var(--container-padding);
+    }
+    
+    .navbar-logo {
+      height: 45px;
+      transition: transform var(--transition-base);
+    }
+    
+    .navbar-logo:hover {
+      transform: scale(1.05);
+    }
+    
+    .navbar-menu {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+    
+    .navbar-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      position: relative;
+      padding: 8px 0;
+      transition: color var(--transition-fast);
+    }
+    
+    .navbar-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gradient-primary);
+      transition: width var(--transition-base);
+    }
+    
+    .navbar-link:hover {
+      color: var(--text-primary);
+    }
+    
+    .navbar-link:hover::after {
       width: 100%;
     }
-
-    .card-title {
-      font-size: 1.5rem;
-    }
-
-    .card-description {
-      font-size: 1.5rem;
-    }
-
-    .btn-gray {
-      padding: 8px 14px;
-      font-weight: 300;
-      font-size: 1.3rem;
-          background: #eee;
-    border: none;
-  
-    border-radius: 12px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.3s ease;
-    font-size: 1rem;
-    }
-  }
-</style>
-
-
-
-<!-- </head>
-<body> -->
-
-<section id="strategic-marketing" class="section-card-wrapper">
-  <div class="section-card">
     
-    <div class="fade-up-on-scroll card-graph">
-      <img src="assets/images/marketing (1).avif" alt="Marketing Graph" />
-    </div>
-    <div class="fade-up-on-scroll card-content">
-      <h2 class="fade-up-on-scroll card-title">Meta and Linkedin Advertising</h2>
-      <p class="fade-up-on-scroll card-description">
-        Boost your brand’s visibility with targeted ads that deliver real results. From Facebook to Linkedin, we craft strategies that drive traffic, leads, and revenue.
-      </p>
-   
-    </div>
-  </div>
-
-  <div class="slide-in-right section-card">
-    <div class="fade-up-on-scroll card-graph">
-      <img src="assets/images/smm.avif" alt="SMM Graph" />
-    </div>
-    <div class="fade-up-on-scroll card-content">
-      <h2 class="fade-up-on-scroll card-title">Eyecatchy Commercials That Convert</h2>
-      <p class="fade-up-on-scroll card-description">
-        Create commercials that captivate. We craft bold, scroll-stopping ads that grab attention and make your brand unforgettable.
-      </p>
-      
-    </div>
-  </div>
-
-
-
-
-
-
-
-
-
-  
- <div class="section-card">
-    <div class="card-graph">
-      <img src="assets/images/marketing (1).avif" alt="SMM Graph" />
-    </div>
-    <div class="fade-up-on-scroll card-content">
-      <h2 class="fade-up-on-scroll card-title">Strategic Marketing</h2>
-      <p class="fade-up-on-scroll card-description">
-        Fusion Interpreter focuses on smart, targeted campaigns that grow your brand and boost ROI. We analyze your audience and market to deliver clear, measurable results.
-
-
-      </p>
+    .navbar-cta {
+      padding: 12px 28px;
+      background: var(--gradient-primary);
+      color: white;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all var(--transition-base);
+      box-shadow: var(--glow-primary);
+    }
     
-    </div>
-  </div>
-
-
-
-
-
-
+    .navbar-cta:hover {
+      transform: translateY(-2px) scale(1.05);
+      box-shadow: 0 0 50px rgba(168, 85, 247, 0.5);
+    }
+    
+    .navbar-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 10px;
+    }
+    
+    .navbar-toggle span {
+      width: 25px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: all var(--transition-base);
+    }
+    
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-primary);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+    }
+    
+    .mobile-menu.active {
+      display: flex;
+    }
+    
+    .mobile-menu-close {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 2rem;
+      cursor: pointer;
+    }
+    
+    .mobile-menu a {
+      font-size: 1.5rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color var(--transition-fast);
+    }
+    
+    .mobile-menu a:hover {
+      color: var(--accent-primary);
+    }
+    
+    @media (max-width: 968px) {
+      .navbar-menu {
+        display: none;
+      }
+      .navbar-toggle {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NWNLZQPK" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   
-
- <div class="section-card">
-    <div class="card-graph">
-      <img src="assets/images/webp.avif" alt="SMM Graph" />
-    </div>
-    <div class="fade-up-on-scroll card-content">
-      <h2 class="fade-up-on-scroll card-title">Web Development</h2>
-      <p class="fade-up-on-scroll card-description">
-        Build fast, responsive, and user-friendly websites that elevate your brand. From sleek designs to seamless functionality, we create web solutions tailored to your business goals.
-
-      </p>
-      
+  <!-- Preloader -->
+  <div class="preloader">
+    <div class="preloader-content">
+      <img src="assets/images/logo(final)-Photoroom.png" alt="Loading" class="preloader-logo">
+      <div class="preloader-bar">
+        <div class="preloader-progress"></div>
+      </div>
     </div>
   </div>
+  
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+  </div>
+  <div class="grid-pattern"></div>
+  
+  <!-- Navigation -->
+  <nav class="navbar" data-header>
+    <div class="navbar-container">
+      <a href="#home">
+        <img src="assets/images/logo(final)-Photoroom.png" alt="Fusion Interpreter" class="navbar-logo">
+      </a>
+      
+      <ul class="navbar-menu">
+        <li><a href="#service" class="navbar-link">Services</a></li>
+        <li><a href="#feature" class="navbar-link">Features</a></li>
+        <li><a href="#our-process" class="navbar-link">Our Strategy</a></li>
+        <li><a href="#newsletter" class="navbar-link">Contact</a></li>
+        <li><a href="#T-shirt" class="navbar-link">Apparel</a></li>
+      </ul>
+      
+      <a href="contact-us.html" class="navbar-cta">Hire Us</a>
+      
+      <button class="navbar-toggle" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <button class="mobile-menu-close" aria-label="Close menu">&times;</button>
+    <a href="#service">Services</a>
+    <a href="#feature">Features</a>
+    <a href="#our-process">Our Strategy</a>
+    <a href="#newsletter">Contact</a>
+    <a href="#T-shirt">Apparel</a>
+    <a href="contact-us.html" class="btn btn-primary">Hire Us</a>
+  </div>
 
-<!-- <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="cta-animate client-access-button">Discover our Marketing process!</a> -->
-<button class="fade-up-on-scroll cta-animate client-access-button" onclick="location.href='team-fi-process'">Discover Our Marketing Stratergy!</button>
- <button class="fade-up-on-scroll cta-animate client-access-button" onclick="location.href='web-dev-projects'">Discover Our Web-Dev Projects!</button>
-
-<!-- <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="cta-animate client-access-button">DiscOver our Web-Development projects!</a> -->
-
-
-
-  </section>
-
-  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
-  <script>AOS.init({ duration: 800, once: true });</script>
-
-
-</section>
-
-
-
-
-
-
-
-
-
-      <section id="feature" aria-label="feature">
-        <div id="pulseMetricsArena">
-          <div class="metricGlowWrap">
-            <p class="fade-up-on-scroll section-subtitle has-before text-center">Features</p>
-
-            <h2 class="fade-up-on-scroll h2 section-title text-center">Uncover The Impact of Marketing on Revenue <span
-                class="fade-up-on-scroll has-before">with Team F.I</span></h2>
-            <!-- <h2 class="metricGlideTitle">Uncover The Impact of Marketing on Revenue</h2> -->
-            <p class="fade-up-on-scroll metricSubline">Our strategies generate consistent returns, driving measurable growth for every
-              client we serve.</p>
-
-            <div class="fade-up-on-scroll metricFlexStats">
-              <div class="metricCardBlock">
-                <h3 class="metricDigitGlow">20+</h3>
-                <p class="metricLabelText">Clients Served</p>
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-container">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Performance Marketing Agency
+          </div>
+          
+          <h1 class="hero-title">
+            Fusion Interpreter
+            <br>
+            <span class="hero-title-gradient">Where Strategy Meets Growth</span>
+          </h1>
+          
+          <p class="hero-subtitle">
+            We help businesses build strong brands, increase conversions, and dominate their industry with data-driven marketing strategies.
+          </p>
+          
+          <div class="hero-buttons">
+            <a href="contact-us.html" class="btn btn-primary">
+              Let's Build Something Great
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+            <a href="#service" class="btn btn-secondary">Explore Services</a>
+          </div>
+          
+          <div class="hero-social">
+            <span class="hero-social-label">Follow us:</span>
+            <div class="hero-social-links">
+              <a href="https://www.instagram.com/fusion_interpreter/" class="hero-social-link" target="_blank" aria-label="Instagram">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+              <a href="https://www.youtube.com/@Fusion_Interpreter" class="hero-social-link" target="_blank" aria-label="YouTube">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/company/fusion-interpreter153/" class="hero-social-link" target="_blank" aria-label="LinkedIn">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-image-wrapper reveal-right">
+          <div class="hero-image-glow"></div>
+          <img src="./assets/images/hero-banner.png" alt="Fusion Interpreter Marketing" class="hero-image">
+          
+          <div class="hero-floating-card hero-card-1">
+            <div class="floating-stat">
+              <div class="floating-stat-icon">
+                <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                </svg>
               </div>
-              <div class="fade-up-on-scroll metricCardBlock">
-                <h3 class="metricDigitGlow">2x</h3>
-                <p class="metricLabelText">ROI Multiplied</p>
-              </div>
-              <div class="fade-up-on-scroll metricCardBlock">
-                <h3 class="metricDigitGlow">95%</h3>
-                <p class="metricLabelText">Client Retention</p>
+              <div>
+                <div class="floating-stat-number counter">95%</div>
+                <div class="floating-stat-label">Client Retention</div>
               </div>
             </div>
           </div>
           
- <section style="background: transparent;
-" id="linkedin-callout" class="px-6 md:px-16 py-20">
-    <div data-aos="fade-up" class="callout-glow max-w-6xl mx-auto rounded-2xl p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="max-w-xl">
-        <h2 class="fade-up-on-scroll text-3xl fade-up-on-scroll metricSubline md:text-4xl font-extrabold mb-4 leading-tight">
-          Get your free <br />Strategy Session now.
-        </h2>
-        <p style="font-size: 1.4rem;" class="fade-up-on-scroll text-gray-300 text-lg">
-          Get your questions answered with strategic recommendations.
-        </p>
-      </div>
-      <div class="fade-up-on-scroll flex flex-col gap-4 items-center md:items-end">
-        <a href="https://meet.brevo.com/fusioninterpreter" class="fade-up-on-scroll callout-btn text-white px-6 py-3 text-base font-semibold rounded-full inline-flex items-center gap-2">
-          Schedule a Free Strategy Session <span>→</span>
-        </a>
-       
-        </div>
-      </div>
-    </div>
-    <style>
-  /* Keyframes for fade-up animation */
-  @keyframes fadeUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  /* Base state */
-  [fadeup] {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-
-  /* Active state added via JavaScript */
-  [fadeup].fade-active {
-    animation: fadeUp 0.8s ease forwards;
-  }
-</style>
-
-      </section>
-
-
-     <section id="testimonialWrap" class="testimonialSection">
-  <div class="testimonialContainer">
-    <h5 class="testimonialTag fade-up-on-scroll">CLIENT LOVE</h5>
-    <h2 class="testimonialHeadline fade-up-on-scroll">Real Results. Real People.</h2>
-
-    <!-- <div class="testimonialGrid">
-      <div class="testimonialCard fade-up-on-scroll">
-        <div class="testimonialHeader">
-          <img src="https://i.pravatar.cc/80?img=1" alt="Priya" class="testimonialAvatar" />
-          <div>
-            <strong class="testimonialName">Priya S.</strong>
-            <span class="testimonialTitle">Ecom Founder</span>
-          </div>
-        </div>
-        <p class="testimonialText">
-          “The Meta campaigns scaled our conversions without burning our budget. The ROI was just... wow.”
-        </p>
-        <span class="testimonialLine pinkLine"></span>
-      </div> -->
-
-      <div class="testimonialCard fade-up-on-scroll">
-        <div class="testimonialHeader">
-          <img src="assets/images/Priscy Png white text logo (1).png" alt="Karan" class="testimonialAvatar" />
-          <div>
-            <strong class="testimonialName">Priscillal</strong>
-            <span class="testimonialTitle">Priscy Photography</span>
-          </div>
-        </div>
-        <p class="testimonialText">
-          “Fusion Interpreter quickly understood our brand, shared a clear strategy, and delivered quality work ahead of time. Your prompt updates, clear communication, and follow-ups were impressive.
-
-
-        </p>
-        <p>Highly recommended!”</p>
-        <span class="testimonialLine yellowLine"></span>
-      </div>
-
-      <!-- <div class="testimonialCard fade-up-on-scroll">
-        <div class="testimonialHeader">
-          <img src="https://i.pravatar.cc/80?img=9" alt="Neha" class="testimonialAvatar" />
-          <div>
-            <strong class="testimonialName">Neha T.</strong>
-            <span class="testimonialTitle">Growth Strategist</span>
-          </div>
-        </div>
-        <p class="testimonialText">
-          “Their performance-first mindset helped us drop CAC by 27%. Strategy meets style here!”
-        </p>
-        <span class="testimonialLine tealLine"></span>
-      </div>
-    </div>
-  </div> -->
-</section>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      <section id="our-process" aria-label="our-process">
-<section style="  background: linear-gradient(145deg, #0d0d25, #1a1a3c);
-" id="hero_blackReveal_301" class="hero-black-container">
-  <div class="hero-bg-gradient"></div>
-
-  <svg class="hero-svg-line" viewBox="0 0 600 100">
-    <path d="M0,50 Q300,0 600,50" fill="none" stroke="#00f2ff" stroke-width="4" />
-  </svg>
-
-  <div class="hero-black-content">
-    <h1 class="hero-black-headline">
-      <span id="fade-up-on-scroll typewriter-text"></span><span class="cursor">Our Process: The Foundation of Impactful Solutions</span>
-    </h1>
-    <p class="fade-up-on-scroll hero-black-subheading">
-      We turn strategy into stunning visuals and campaigns that convert.
-      Our proven process combines strategy, creativity, and precision to deliver exceptional results—every time. Curious how we do it? Dive deeper to explore each step that powers your success.
-    </p>
- <button class="fade-up-on-scroll hero-black-btn" onclick="location.href='team-fi-process'">Discover Our Marketing Stratergy!</button>
- <button class="fade-up-on-scroll hero-black-btn" onclick="location.href='web-dev-projects'">Discover Our Web-Dev Projects!</button>
-
-  </div>
-</section>
-
-
-      </section>
-
-
-
-      <!-- 
-        - #NEWSLETTER
-      -->
-     <section id="contact-us" aria-label="contact-us">
-      <section class="section newsletter has-bg-image"  id="newsletter" aria-label="newsletter"
-        style="background-image: url('./assets/images/newsletter-bg.jpg')">
-        <div class="container">
-
-
-
-          <div class="newsletter-content">
-
-            <p class="section-subtitle has-before" style="font-size: 20px; font-weight: bold;">Contact Us</p>
-
-            <h2 class="h2 fade-up-on-scroll section-title">Want to Build a successful Brand? We Make It Happen!></h2>
-
-            <button type="submit" >
-                 <button class="fade-up-on-scroll btn btn-secondary has-before has-after" onclick="location.href='contact-us'">Let's connect
-                today to make it happen</button>
-
-              <!-- <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon> -->
-            </button>
-            </form>
-
-          </div>
-
-        </div>
-      </section>
-
-
-<section id="fusionSectionMain">
-  <div class="fusionSectionWrapper">
-    <!-- Text Block -->
-    <div class="fusionTextBlock">
-      <h2 class="fade-up-on-scroll fusionTitle">Why Fusion Interpreter?</h2>
-      <p class="fade-up-on-scroll fusionIntro">
-        Our team consists of top-tier interpreters with extensive real-world experience, ensuring you always receive:
-      </p>
-
-      <div class="fusionFeatures">
-        <div class="fusionFeatureItem">
-          <div class="fusionIcon">
-            <!-- Language Icon -->
-            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M4 4h5l5 16h6" />
-              <path d="M12 4h8" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="fade-up-on-scroll">Fluent Human Expertise</h3>
-            <p class="fade-up-on-scroll">No AI stand-ins — just native-level professionals delivering accurate, culturally aware interpretation.</p>
-          </div>
-        </div>
-
-        <div class="fusionFeatureItem">
-          <div class="fusionIcon">
-            <!-- Chart Icon -->
-            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M4 20V10M12 20V4M20 20v-6" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="fade-up-on-scroll">Tailored, Data-Informed Approach</h3>
-            <p class="fade-up-on-scroll">Each assignment is approached with research-backed strategies and real-time support.</p>
-          </div>
-        </div>
-
-        <div class="fusionFeatureItem">
-          <div class="fusionIcon">
-            <!-- Lightning Bolt Icon -->
-            <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path d="M13 2L3 14h9l-1 8L21 10h-9l1-8z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="fade-up-on-scroll">Fast & Reliable Communication</h3>
-            <p class="fade-up-on-scroll">We ensure immediate availability, seamless coordination, and consistent results.</p>
-          </div>
-        </div>
-      </div>
- <button class="fade-up-on-scroll fusionCTA" onclick="location.href='About-F.I'">Know more about Us!</button>
-      
-    </div>
-
-    <!-- Image Block -->
-    <div class="fusionImageBlock">
-      <img src="assets/images/Untitled design (14).png" alt="Fusion Interpreter Professional" />
-    </div>
-  </div>
-</section>
-
-
-
-
-<!--
-<section id="fusion-client-access">
-  <div class="fade-up-on-scroll client-portal-card">
-    <h1 class="fade-up-on-scroll hero-title-dznr">
-      Already one of<br>
-      <span class="fade-up-on-scroll highlight-dznr"> our client?</span>
-    </h1>
-       <p style="font-size: large;" class="fade-up-on-scroll hero-desc-dznr">
-      Access your personalized dashboard and performance data now.</p>
-
-    <!-- <h2 class="fontkdsnf"><strong>Already one of our clients?</strong></h2> -->
-    <!-- <p class="djkb">Access your personalized dashboard and performance data now.</p> -->
-   <!-- <a href="/client-portal" class="fade-up-on-scroll client-access-button">Go to Client Portal</a>
-  </div>
-</section>
- -->
-
-
-
-
-
-
-<section id="T-shirt" aria-label="T-shirt"></section>
-<section id="hero-sec-dznr">
-  <div class="hero-content-dznr">
-    <h1 class="fade-up-on-scroll hero-title-dznr">
-      Join the community <br>
-      with our <span class="fade-up-on-scroll highlight-dznr">first-ever hoodies!</span>
-    </h1>
-    <p class="fade-up-on-scroll hero-desc-dznr">
-      Step into the world of Team F.I Apparel! Designed for everyday legends, our collection fuels your vibe on and off the grind. This isn’t just apparel. It’s attitude. </p>
-    <!-- <a href="#shop" class="cta-btn-dznr">Shop Now <span class="cart-icon">🛒</span></a> -->
-  <button class="cta-btn-dznr" onclick="location.href=''">Launching on 10th June</button>
-                                                 <!-- team-fi-tshirt -->
-  </div>
-  <!-- <div class="hero-image-dznr">
-    <img src="https://i.imgur.com/baU8OaJ.png" alt="T-shirt" />
-  </div> -->
-</section>
-
-
-
-
-
-
-
-      <!-- <section id="Book" aria-label="Book">
-        <section id="fusionBookProSection">
-          <div class="fusionBookProContainer">
-            <div class="fusionBookProImageBox">
-              <img src="assets/images/book.png" alt="Marketing Book" class="fusionBookProImage" />
-
-            </div>
-            <div class="fusionBookProContent">
-              <h2 class="fusionBookProTitle">Complete Digital Marketing Course : "Your All-in-One Guide to SEO, Social
-                Media, PPC, and Digital Growth, Email Marketing, Digital Strategies, Analytics"</h2>
-              <p class="fusionBookProSubTitle">By Fusion Interpreter</p>
-              <p class="fusionBookProDescription">
-                This book decodes powerful marketing frameworks, brand psychology, and growth campaigns that helped
-                scale startups to 7-figure empires. Get real strategies and tools used by top agencies.
-              </p>
-              <ul class="fusionBookProHighlights">
-                <li>✔️ Proven Strategies & Real Case Studies</li>
-                <li>✔️ Meta Ads, Google ads, PPC, SEO, Email Marketing</li>
-                <li>✔️ Free Access to Digital Toolkit</li>
-                <li>✔️ and much more.......!</li>
-              </ul>
-              <a href="https://www.amazon.com/dp/B0DRSSY8NK" target="_blank" class="fusionBookProBtn">Buy Now on
-                Amazon</a>
+          <div class="hero-floating-card hero-card-2">
+            <div class="floating-stat">
+              <div class="floating-stat-icon">
+                <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 20V10M18 20V4M6 20v-4"/>
+                </svg>
+              </div>
+              <div>
+                <div class="floating-stat-number counter">2x</div>
+                <div class="floating-stat-label">ROI Multiplied</div>
+              </div>
             </div>
           </div>
-        </section>
- -->
+        </div>
+      </div>
+    </section>
 
-
+    <!-- Services Section -->
+    <section id="service" class="services-section">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-badge">Our Services</span>
+          <h2 class="section-title">
+            Managing Your Business with Our
+            <span class="text-gradient">Best Services</span>
+          </h2>
+          <p class="section-description">
+            We deliver comprehensive marketing solutions tailored to accelerate your brand's growth and maximize ROI.
+          </p>
+        </div>
         
-
-<section id="fusion-visual-zone" class="fusion-visual-zone">
-
-            <h2 class="h2 section-title">Some of our creatives!></h2>
-  <!-- Videos -->
-  <div class="fusion-visual-videos">
-    <video src="assets/images/Blue Modern Minimal Marketing 169 Video (1).mp4" controls class="fusion-vid-horizontal"></video>
-
-  </div>
-
-  <!-- Posts Grid -->
-  <div class="fusion-visual-gallery">
-    <!-- 10 images -->
-    <div class="fusion-visual-item"><img src="assets/images/Untitled design (13).png" alt="Post 1"></div>
-    <div class="fusion-visual-item"><img src="assets/images/Untitled design (16).png" alt="Post 2"></div>
-    <div class="fusion-visual-item"><img src="assets/images/Untitled design (7).png" alt="Post 3"></div>
-    <div class="fusion-visual-item"><img src="assets/images/Fusion Interpreter (5).png" alt="Post 4"></div>
-    <div class="fusion-visual-item"><img src="assets/images/Untitled design (14).png" alt="Post 5"></div>
-    <div class="fusion-visual-item"><img src="assets/images/ChatGPT Image Apr 22, 2025, 12_07_33 PM-Photoroom-Photoroom.png" alt="Post 6"></div>
-    <div class="fusion-visual-item"><img src="assets/images/ixel (2).png" alt="Post 7"></div>
-    <div class="fusion-visual-item"><img src="assets/images/fusioninterpreter.com.png" alt="Post 8"></div>
-  </div>
-</section>
-
-
-
-        <!-- 
-    - #FOOTER
-  -->
-
-        <footer class="footer">
-          <div class="container">
-
-            <div class="footer-top section">
-
-              <div class="footer-brand">
-
-                <p class="footer-list-title">About Fusion Interpreter</p>
-
-                <p class="footer-text">
-                  We craft result-driven solutions to build, scale, and grow your brand efficiently. Let’s turn your
-                  vision into success!
-                </p>
-
-                <ul class="social-list">
-
-                  <li>
-                    <a href="https://www.youtube.com/@Fusion_Interpreter" class="social-link">
-                      <ion-icon name="logo-youtube"></ion-icon>
-                    </a>
-                  </li>
-
-                  <li>
-                    <a href="https://www.linkedin.com/company/fusion-interpreter153/" class="social-link">
-                      <ion-icon name="logo-linkedin"></ion-icon>
-                    </a>
-                  </li>
-
-
-                  <li>
-                    <a href="https://www.instagram.com/fusion_interpreter/" class="social-link">
-                      <ion-icon name="logo-instagram"></ion-icon>
-                    </a>
-                  </li>
-
-                </ul>
-
-              </div>
-
-
-              <div class="footer-contact">
-                <h4>Contact Us</h4>
-                <p>Email: <a href="mailto:fusioninterpreter@gmail.com">fusioninterpreter@gmail.com</a></p>
-<a href="mailto:hardik@fusioninterpreter.com">hardik@fusioninterpreter.com</a>
-              </div>
-
-
-        </footer>
-
-        </footer>
-
-
-        <footer id="fusion-footer-section">
-          <div class="fusion-footer-cta">
-            <h2>LET'S CONNECT <span class="footer-arrow">→</span></h2>
+        <div class="services-grid">
+          <div class="service-card reveal stagger-1">
+            <div class="service-icon">
+              <img src="./assets/images/service-icon-2.png" alt="Web Development">
+            </div>
+            <h3 class="service-title">Web Development</h3>
+            <p class="service-description">
+              Build fast, responsive, and user-friendly websites that elevate your brand. From sleek designs to seamless functionality, we create web solutions tailored to your business goals.
+            </p>
           </div>
-        </footer>
+          
+          <div class="service-card reveal stagger-2">
+            <div class="service-icon">
+              <img src="./assets/images/meta logo.png" alt="Meta Marketing">
+            </div>
+            <h3 class="service-title">Meta Marketing</h3>
+            <p class="service-description">
+              Reach your audience on Facebook, Instagram, and Messenger with precision-targeted Meta Ads that drive conversions, boost engagement, and maximize your ROI.
+            </p>
+          </div>
+          
+          <div class="service-card reveal stagger-3">
+            <div class="service-icon">
+              <img src="./assets/images/linkedin logo.png" alt="LinkedIn Advertising">
+            </div>
+            <h3 class="service-title">LinkedIn Advertising</h3>
+            <p class="service-description">
+              Elevate your brand with expert LinkedIn Marketing strategies designed for B2B success. We help you reach key decision-makers and generate high-quality leads.
+            </p>
+          </div>
+          
+          <div class="service-card reveal stagger-4">
+            <div class="service-icon">
+              <img src="./assets/images/service-icon-5.png" alt="Video Editing">
+            </div>
+            <h3 class="service-title">Video Editing</h3>
+            <p class="service-description">
+              Engaging video content is key to brand storytelling. We create high-quality videos, reels, and ads that capture attention and elevate your brand's presence.
+            </p>
+          </div>
+        </div>
+        
+        <!-- CTA Card -->
+        <div class="cta-section" style="margin-top: 80px;">
+          <div class="cta-card reveal">
+            <div class="cta-content">
+              <h2 class="cta-title">Supercharge Your Growth</h2>
+              <p class="cta-description">
+                Book a free strategy session and let our experts craft a roadmap tailored to your business goals.
+              </p>
+              <a href="https://meet.brevo.com/fusioninterpreter/details" class="btn btn-primary" target="_blank">
+                Book Free Strategy Call
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <!-- 
-    - #BACK TO TOP
-  -->
+    <!-- Stats Section -->
+    <section id="feature" class="stats-section">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-badge">Features</span>
+          <h2 class="section-title">
+            Uncover The Impact of Marketing on Revenue
+            <span class="text-gradient">with Team F.I</span>
+          </h2>
+          <p class="section-description">
+            Our strategies generate consistent returns, driving measurable growth for every client we serve.
+          </p>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card reveal stagger-1">
+            <div class="stat-number counter">20+</div>
+            <div class="stat-label">Clients Served</div>
+          </div>
+          
+          <div class="stat-card reveal stagger-2">
+            <div class="stat-number counter">2x</div>
+            <div class="stat-label">ROI Multiplied</div>
+          </div>
+          
+          <div class="stat-card reveal stagger-3">
+            <div class="stat-number counter">95%</div>
+            <div class="stat-label">Client Retention</div>
+          </div>
+        </div>
+        
+        <!-- Strategy CTA -->
+        <div class="cta-section" style="margin-top: 80px;">
+          <div class="cta-card reveal">
+            <div class="cta-content">
+              <h2 class="cta-title">Get Your Free Strategy Session</h2>
+              <p class="cta-description">
+                Get your questions answered with strategic recommendations from our experts.
+              </p>
+              <a href="https://meet.brevo.com/fusioninterpreter" class="btn btn-primary" target="_blank">
+                Schedule a Free Strategy Session
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <a href="#top" class="back-top-btn has-after active" aria-label="back to top" data-back-top-btn>
-          <ion-icon name="arrow-up" aria-hidden="true"></ion-icon>
-        </a>
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-badge">Client Love</span>
+          <h2 class="section-title">Real Results. Real People.</h2>
+        </div>
+        
+        <div class="testimonial-card reveal">
+          <p class="testimonial-text">
+            "Fusion Interpreter quickly understood our brand, shared a clear strategy, and delivered quality work ahead of time. Your prompt updates, clear communication, and follow-ups were impressive. Highly recommended!"
+          </p>
+          <div class="testimonial-author">
+            <img src="assets/images/Priscy Png white text logo (1).png" alt="Priscillal" class="testimonial-avatar">
+            <div class="testimonial-info">
+              <h4>Priscillal</h4>
+              <span>Priscy Photography</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Process Section -->
+    <section id="our-process" class="process-section">
+      <div class="container">
+        <div class="process-grid">
+          <div class="process-content reveal">
+            <span class="section-badge">Our Process</span>
+            <h2>The Foundation of <span class="text-gradient">Impactful Solutions</span></h2>
+            <p>
+              We turn strategy into stunning visuals and campaigns that convert. Our proven process combines strategy, creativity, and precision to deliver exceptional results every time. Curious how we do it? Dive deeper to explore each step that powers your success.
+            </p>
+            <div class="process-buttons">
+              <a href="team-fi-process.html" class="btn btn-primary">
+                Discover Our Marketing Strategy
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+              <a href="web-dev-projects.html" class="btn btn-secondary">View Web-Dev Projects</a>
+            </div>
+          </div>
+          <div class="reveal-right">
+            <svg viewBox="0 0 400 300" fill="none" style="width: 100%; max-width: 500px;">
+              <defs>
+                <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color:#a855f7"/>
+                  <stop offset="100%" style="stop-color:#06b6d4"/>
+                </linearGradient>
+              </defs>
+              <path d="M50 250 Q100 200 150 180 T250 120 T350 80" stroke="url(#lineGradient)" stroke-width="4" fill="none" stroke-linecap="round">
+                <animate attributeName="stroke-dasharray" from="0,1000" to="1000,0" dur="3s" fill="freeze"/>
+              </path>
+              <circle cx="50" cy="250" r="12" fill="#a855f7" opacity="0.8">
+                <animate attributeName="r" values="12;16;12" dur="2s" repeatCount="indefinite"/>
+              </circle>
+              <circle cx="150" cy="180" r="12" fill="#06b6d4" opacity="0.8">
+                <animate attributeName="r" values="12;16;12" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+              </circle>
+              <circle cx="250" cy="120" r="12" fill="#ec4899" opacity="0.8">
+                <animate attributeName="r" values="12;16;12" dur="2s" repeatCount="indefinite" begin="1s"/>
+              </circle>
+              <circle cx="350" cy="80" r="12" fill="#f97316" opacity="0.8">
+                <animate attributeName="r" values="12;16;12" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+              </circle>
+              <text x="50" y="280" fill="rgba(255,255,255,0.6)" font-size="12" text-anchor="middle">Discovery</text>
+              <text x="150" y="210" fill="rgba(255,255,255,0.6)" font-size="12" text-anchor="middle">Strategy</text>
+              <text x="250" y="150" fill="rgba(255,255,255,0.6)" font-size="12" text-anchor="middle">Execute</text>
+              <text x="350" y="110" fill="rgba(255,255,255,0.6)" font-size="12" text-anchor="middle">Scale</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Contact Section -->
+    <section id="newsletter" class="cta-section">
+      <div class="container">
+        <div class="cta-card reveal" style="background-image: url('./assets/images/newsletter-bg.jpg'); background-size: cover; background-position: center;">
+          <div class="cta-content">
+            <span class="section-badge" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: white;">Contact Us</span>
+            <h2 class="cta-title">Want to Build a Successful Brand?</h2>
+            <p class="cta-description">We Make It Happen! Let's connect today and transform your vision into reality.</p>
+            <a href="contact-us.html" class="btn btn-primary">
+              Let's Connect Today
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Why Us Section -->
+    <section class="why-us-section">
+      <div class="container">
+        <div class="why-us-grid">
+          <div class="why-us-content reveal">
+            <span class="section-badge">Why Choose Us</span>
+            <h2>Why <span class="text-gradient">Fusion Interpreter?</span></h2>
+            <p>Our team consists of top-tier marketing experts with extensive real-world experience, ensuring you always receive exceptional results.</p>
+            
+            <div class="feature-list">
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M4 4h5l5 16h6M12 4h8"/>
+                  </svg>
+                </div>
+                <div class="feature-text">
+                  <h4>Fluent Human Expertise</h4>
+                  <p>No AI stand-ins - just native-level professionals delivering accurate, culturally aware marketing.</p>
+                </div>
+              </div>
+              
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M4 20V10M12 20V4M20 20v-6"/>
+                  </svg>
+                </div>
+                <div class="feature-text">
+                  <h4>Tailored, Data-Informed Approach</h4>
+                  <p>Each assignment is approached with research-backed strategies and real-time support.</p>
+                </div>
+              </div>
+              
+              <div class="feature-item">
+                <div class="feature-icon">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M13 2L3 14h9l-1 8L21 10h-9l1-8z"/>
+                  </svg>
+                </div>
+                <div class="feature-text">
+                  <h4>Fast & Reliable Communication</h4>
+                  <p>We ensure immediate availability, seamless coordination, and consistent results.</p>
+                </div>
+              </div>
+            </div>
+            
+            <a href="about-f.i.html" class="btn btn-primary" style="margin-top: 30px;">
+              Know More About Us
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+          
+          <div class="why-us-image reveal-right">
+            <div class="why-us-image-glow"></div>
+            <img src="assets/images/Untitled design (14).png" alt="Fusion Interpreter Professional">
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Apparel Section -->
+    <section id="T-shirt" class="apparel-section">
+      <div class="container">
+        <div class="apparel-card reveal">
+          <div class="apparel-content">
+            <span class="section-badge">Apparel</span>
+            <h2>Join the Community with Our <span class="text-gradient">First-Ever Hoodies!</span></h2>
+            <p>
+              Step into the world of Team F.I Apparel! Designed for everyday legends, our collection fuels your vibe on and off the grind. This isn't just apparel. It's attitude.
+            </p>
+            <a href="team-fi-tshirt.html" class="btn btn-primary">
+              Launching on 10th June
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+          <div style="text-align: center;">
+            <img src="https://i.imgur.com/baU8OaJ.png" alt="Team F.I Apparel" style="max-width: 350px; width: 100%;">
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <!-- 
-    - custom js link
-  -->
-        <script src="./assets/js/script.js" defer></script>
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+      <div class="container">
+        <div class="section-header text-center reveal">
+          <span class="section-badge">Portfolio</span>
+          <h2 class="section-title">Some of Our <span class="text-gradient">Creatives</span></h2>
+        </div>
+        
+        <!-- Video -->
+        <div class="video-wrapper reveal">
+          <video src="assets/images/Blue Modern Minimal Marketing 169 Video (1).mp4" controls></video>
+        </div>
+        
+        <!-- Gallery Grid -->
+        <div class="gallery-grid">
+          <div class="gallery-item reveal stagger-1">
+            <img src="assets/images/Untitled design (13).png" alt="Creative 1">
+          </div>
+          <div class="gallery-item reveal stagger-2">
+            <img src="assets/images/Untitled design (16).png" alt="Creative 2">
+          </div>
+          <div class="gallery-item reveal stagger-3">
+            <img src="assets/images/Untitled design (7).png" alt="Creative 3">
+          </div>
+          <div class="gallery-item reveal stagger-4">
+            <img src="assets/images/Fusion Interpreter (5).png" alt="Creative 4">
+          </div>
+          <div class="gallery-item reveal stagger-5">
+            <img src="assets/images/Untitled design (14).png" alt="Creative 5">
+          </div>
+          <div class="gallery-item reveal stagger-6">
+            <img src="assets/images/ChatGPT Image Apr 22, 2025, 12_07_33 PM-Photoroom-Photoroom.png" alt="Creative 6">
+          </div>
+          <div class="gallery-item reveal stagger-1">
+            <img src="assets/images/ixel (2).png" alt="Creative 7">
+          </div>
+          <div class="gallery-item reveal stagger-2">
+            <img src="assets/images/fusioninterpreter.com.png" alt="Creative 8">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        <!-- 
-    - ionicon link
-  -->
-        <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-        <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="assets/images/logo(final)-Photoroom.png" alt="Fusion Interpreter" class="footer-logo">
+          <p class="footer-brand-text">
+            We craft result-driven solutions to build, scale, and grow your brand efficiently. Let's turn your vision into success!
+          </p>
+          <div class="footer-social">
+            <a href="https://www.youtube.com/@Fusion_Interpreter" class="hero-social-link" target="_blank" aria-label="YouTube">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/company/fusion-interpreter153/" class="hero-social-link" target="_blank" aria-label="LinkedIn">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/fusion_interpreter/" class="hero-social-link" target="_blank" aria-label="Instagram">
+              <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#service" class="footer-link">Services</a></li>
+            <li><a href="#feature" class="footer-link">Features</a></li>
+            <li><a href="#our-process" class="footer-link">Our Strategy</a></li>
+            <li><a href="about-f.i.html" class="footer-link">About Us</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Services</h4>
+          <ul class="footer-links">
+            <li><a href="contact-us.html" class="footer-link">Meta Marketing</a></li>
+            <li><a href="contact-us.html" class="footer-link">LinkedIn Ads</a></li>
+            <li><a href="contact-us.html" class="footer-link">Web Development</a></li>
+            <li><a href="contact-us.html" class="footer-link">Video Editing</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="footer-title">Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:hardik@fusioninterpreter.com" class="footer-link">hardik@fusioninterpreter.com</a></li>
+            <li><a href="contact-us.html" class="footer-link">Contact Form</a></li>
+            <li><a href="https://meet.brevo.com/fusioninterpreter/details" class="footer-link" target="_blank">Book a Call</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2025 Fusion Interpreter. All rights reserved.</p>
+        <div class="footer-social">
+          <a href="https://www.youtube.com/@Fusion_Interpreter" class="hero-social-link" target="_blank" aria-label="YouTube">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/company/fusion-interpreter153/" class="hero-social-link" target="_blank" aria-label="LinkedIn">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/fusion_interpreter/" class="hero-social-link" target="_blank" aria-label="Instagram">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
 
-
-
-   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-    const fadeUpElements = document.querySelectorAll('.fade-up-on-scroll');
-
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('animate');
-          observer.unobserve(entry.target); // only once
-        }
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  
+  <!-- Animations Script -->
+  <script src="./assets/js/animations.js"></script>
+  
+  <!-- Page Scripts -->
+  <script>
+    // Preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.querySelector('.preloader').classList.add('hidden');
+      }, 800);
+    });
+    
+    // Mobile menu toggle
+    const navbarToggle = document.querySelector('.navbar-toggle');
+    const mobileMenu = document.querySelector('.mobile-menu');
+    const mobileMenuClose = document.querySelector('.mobile-menu-close');
+    
+    if (navbarToggle && mobileMenu) {
+      navbarToggle.addEventListener('click', () => {
+        mobileMenu.classList.add('active');
       });
-    }, { threshold: 0.2 });
-
-    fadeUpElements.forEach(el => observer.observe(el));
-  });
-</script>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const observer = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("fade-in");
-          observer.unobserve(entry.target); // animate only once
-        }
+      
+      mobileMenuClose.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
       });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll(".fade-up-on-scroll").forEach(el => observer.observe(el));
-  });
-</script>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("fade-active");
-          observer.unobserve(entry.target); // animate only once
-        }
+      
+      // Close on link click
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.remove('active');
+        });
       });
-    }, { threshold: 0.2 });
-
-    document.querySelectorAll("[fadeup]").forEach(el => observer.observe(el));
-  });
-</script>
-
+    }
+    
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+  </script>
 </body>
-
 </html>
