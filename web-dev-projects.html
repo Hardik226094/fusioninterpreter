@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Showcase</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Montserrat:wght@600&family=Poppins:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary-color: #00ffe0;
+      --bg-dark: #0a0a0a;
+      --card-bg: #1e1e1e;
+      --text-light: #f0f0f0;
+      --transition: 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 5rem 2rem 2rem;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-family: 'Poppins', sans-serif;
+      color: var(--primary-color);
+      animation: fadeInUp 1.5s ease-in-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .filters {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .filters button {
+      background: transparent;
+      border: 1px solid var(--primary-color);
+      color: var(--primary-color);
+      padding: 0.5rem 1.5rem;
+      margin: 0.5rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .filters button:hover,
+    .filters button.active {
+      background: var(--primary-color);
+      color: #000;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 0 3rem 5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 1rem;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 8px 24px rgba(0, 255, 224, 0.1);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(0, 255, 224, 0.3);
+    }
+
+    .card-image {
+      overflow: hidden;
+      height: 200px;
+    }
+
+    .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition);
+    }
+
+    .card:hover .card-image img {
+      transform: scale(1.1);
+    }
+
+    .card-content {
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      color: #ccc;
+    }
+
+    .tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .tech span {
+      background: var(--primary-color);
+      color: #000;
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+    }
+
+    .card-buttons {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .card-buttons a {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--primary-color);
+      border-radius: 6px;
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .card-buttons a:hover {
+      background: var(--primary-color);
+      color: #000;
+      box-shadow: 0 0 10px var(--primary-color);
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .grid {
+        padding: 0 1rem 5rem;
+      }
+    }
+
+    /* Wrapper & Layout */
+.showcase-extension {
+  padding: 80px 20px;
+  background: #0f0f0f;
+  text-align: center;
+}
+
+/* Unique Wrapper ID */
+#andMuchMoreBlock {
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: fadeInUp 1s ease-in-out;
+}
+
+/* Glow Text Effect */
+.glow-text {
+  font-size: 3rem;
+  color: #00f5ff;
+  text-shadow: 0 0 10px #00f5ff, 0 0 20px #00f5ff;
+  margin-bottom: 10px;
+  transition: transform 0.3s;
+}
+
+.glow-text:hover {
+  transform: scale(1.05);
+  text-shadow: 0 0 15px #00f5ff, 0 0 30px #00f5ff;
+}
+
+.glow-subtext {
+  color: #ccc;
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  opacity: 0.9;
+}
+
+/* Image Hover Animation */
+.more-projects-images {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.more-hover-img {
+  width: 280px;
+  height: auto;
+  border-radius: 15px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.more-hover-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00f5ff;
+}
+
+/* Entry Animation */
+@keyframes fadeInUp {
+  0% {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Web Development Projects</h1>
+    <h1 style="font-weight: 300;">-Fusion Interpreter</h1>
+  </header>
+<!-- 
+  <section class="filters">
+    <button class="active" onclick="filterProjects('all')">All</button>
+    <button onclick="filterProjects('React')">React</button>
+    <button onclick="filterProjects('Fullstack')">Fullstack</button>
+    <button onclick="filterProjects('Landing')">Landing Page</button>
+  </section> -->
+
+  <section class="grid">
+    <div class="card" data-category="React">
+      <div class="card-image">
+        <img src="assets/images/1.png" alt="React Project" />
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">☕ Coffee Brand Landing Page</h3>
+        <p class="card-desc">A modern and visually engaging landing page for a coffee brand, designed with smooth transitions, rich visuals, and an integrated order section to enhance user experience and drive sales.</p>
+        <div class="tech">
+          <span>HTML</span><span>CSS</span><span>JAVASCRIPT</span><span>BOOTSTRAP</span>
+        </div>
+        <!-- <div class="card-buttons">
+          <a href="#">Live Demo</a>
+          <a href="#">View Code</a>
+        </div> -->
+      </div>
+    </div>
+<div class="card" data-category="Fullstack">
+      <div class="card-image">
+        <img src="assets/images/3.png" alt="Fullstack Project" />
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">🎓 University Website</h3>
+        <p class="card-desc">Designed a responsive and intuitive university website that streamlines access to courses, departments, admissions, and campus updates—crafted for a seamless experience across all devices.</p>
+        <div class="tech">
+          <span>TAILWIND CSS</span><span>HTML</span><span>CSS</span><span>REACT</span>
+        </div>
+        <!-- <div class="card-buttons">
+          <a href="#">Live Demo</a>
+          <a href="#">View Code</a>
+        </div> -->
+      </div>
+    </div>
+
+   
+    <div class="card" data-category="Landing">
+      <div class="card-image">
+        <img src="assets/images/4.png" alt="Landing Page" />
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">Perfume Brand Landing & Store</h3>
+        <p class="card-desc">Developed a stylish, high-converting landing page for a luxury perfume brand with integrated product showcase, smooth transitions!</p>
+        <div class="tech">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span>
+        </div>
+        <!-- <div class="card-buttons">
+          <a href="#">Live Demo</a>
+          <a href="#">View Code</a>
+        </div> -->
+      </div>
+    </div>
+      <div class="card" data-category="Landing">
+      <div class="card-image">
+        <img src="assets/images/6.png" alt="Landing Page" />
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">Creative Developer Portfolio</h3>
+        <p class="card-desc">A sleek and responsive portfolio designed to highlight skills, showcase web projects, and reflect a unique personal brand.Includes smooth scrolling, interactive sections, and a clean, modern layout for a professional online presence.</p>
+        <div class="tech">
+          <span>HTML</span><span>SCSS</span><span>JavaScript</span>
+        </div>
+        <div class="card-buttons">
+          <a href="https://hardiktamkhane632.netlify.app/">Live Demo</a>
+          <!-- <a href="#">View Code</a> -->
+        </div>
+      </div>
+    </div>
+
+      <div class="card" data-category="Landing">
+      <div class="card-image">
+        <img src="assets/images/5.png" alt="Landing Page" />
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">Startup Landing Page</h3>
+        <p class="card-desc">A minimalist yet impactful portfolio crafted for freelancers and professionals. Features smooth transitions, service highlights, testimonials, and a contact form—built to engage visitors and convert leads effectively.</p>
+        <div class="tech">
+          <span>HTML</span><span>SCSS</span><span>JavaScript</span>
+        </div>
+        <div class="card-buttons">
+          <a href="https://hardiktamkhane153.netlify.app/#">Live Demo</a>
+          <!-- <a href="#">View Code</a> -->
+        </div>
+      </div>
+    </div>
+
+      <div class="card" data-category="Landing">
+      <div class="card-image">
+        <img src="assets/images/2.png" alt="Landing Page" />
+      </div>
+      <div class="card-content">
+        <h3 class="card-title">Real-Time Weather App</h3>
+        <p class="card-desc">Developed a clean and user-friendly weather app that displays real-time weather data using API integration.</p>
+        <div class="tech">
+          <span>HTML</span><span>SCSS</span><span>JavaScript</span>
+        </div>
+        <!-- <div class="card-buttons">
+          <a href="#">Live Demo</a>
+          <a href="#">View Code</a>
+        </div> -->
+      </div>
+    </div>
+  </section>
+   
+<section class="showcase-extension">
+  <div id="andMuchMoreBlock" class="more-projects-wrapper">
+    <h2 class="glow-text" style="font-weight: 300;">And much more</h2>
+    <p class="glow-subtext">Over <strong>35+</strong> projects developed with passion and precision.</p>
+    
+    <div class="more-projects-images">
+      <img src="assets/images/632.jpg" alt="Extra Project 1" class="more-hover-img">
+      <img src="assets/images/153.jpg" alt="Extra Project 2" class="more-hover-img">
+    </div>
+  </div>
+</section>
+
+  <script>
+    function filterProjects(category) {
+      const buttons = document.querySelectorAll('.filters button');
+      buttons.forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+
+      const cards = document.querySelectorAll('.card');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

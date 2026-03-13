@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us | Fusion Interpreter</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #0e0e0e;
+      color: #ffffff;
+    }
+
+    .contact-container {
+      max-width: 900px;
+      margin: auto;
+      padding: 3rem 1rem;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    .header h1 {
+      font-size: 3rem;
+      background: linear-gradient(90deg, #00e0ff, #ff00cc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      color: #bbbbbb;
+    }
+
+    form {
+      background-color: #1a1a1a;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+    }
+
+    label {
+      display: block;
+      margin: 1rem 0 0.4rem;
+      font-weight: 600;
+      color: #ccc;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background-color: #121212;
+      color: #fff;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: #00e0ff;
+      outline: none;
+    }
+
+    .checkboxes label {
+      display: block;
+      margin-top: 0.6rem;
+    }
+
+    .submit-btn {
+      margin-top: 2rem;
+      padding: 1rem;
+      width: 100%;
+      background: linear-gradient(90deg, #00e0ff, #ff00cc);
+      border: none;
+      color: white;
+      font-size: 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 224, 255, 0.3);
+    }
+
+    footer {
+      background-color: #141414;
+      padding: 2rem 1rem;
+      text-align: center;
+      color: #999;
+      margin-top: 4rem;
+    }
+
+    footer a {
+      color: #00e0ff;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contact-container">
+    <div class="header">
+      <h1>Let's Work Together</h1>
+      <p>Fusion Interpreter helps brands scale with performance-driven marketing. Drop your details and let's get started.</p>
+    </div>
+<form
+  action="https://formspree.io/f/mgvyzgvp"
+  method="POST"
+>
+    <form id="contactForm">
+      <label>First up, what should we call you? *</label>
+      <input type="text" required placeholder="Your Name" />
+
+      <label>Great... Now what's your work email? *</label>
+      <input type="email" required placeholder="your@company.com" />
+
+      <label>And your phone number? *</label>
+      <input type="tel" required placeholder="+91 98765 43210" />
+
+      <label>What is your company's name? *</label>
+      <input type="text" required placeholder="Fusion Technologies" />
+
+      <label>Please enter your company's website link *</label>
+      <input type="url" required placeholder="https://yourcompany.com" />
+
+      <label>What services are you interested in? *</label>
+      <div class="checkboxes">
+        <label><input type="checkbox" name="services" value="LinkedIn Advertising"> LinkedIn Advertising</label>
+        <label><input type="checkbox" name="services" value="Meta Marketing"> Meta Marketing</label>
+        <label><input type="checkbox" name="services" value="Business Development">Content Creation</label>
+      <label><input type="checkbox" name="services" value="Business Development">Website Development</label>
+    </div>
+
+      <label>What is the amount you're willing to invest monthly? *</label>
+      <select required>
+        <option value="">Select your range</option>
+        <option value="0-1k">USD 0 - 1K</option>
+        <option value="2k-5k">USD 2K - 5K</option>
+        <option value="5k-10k">USD 5K - 10K</option>
+        <option value="10k+">Over USD 10K</option>
+      </select>
+
+      <label>Is your company funded? *</label>
+      <select required>
+        <option value="">Select</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <button type="submit" class="submit-btn">Submit & Get In Touch</button>
+    </form>
+  </div>
+</form>
+  <footer>
+    © 2025 Fusion Interpreter
+     <a href="mailto:hardik@fusioninterpreter.com">hardik@fusioninterpreter.com</a>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert("Thanks for reaching out! We'll contact you shortly.");
+      this.reset();
+    });
+  </script>
+
+</body>
+</html>
+

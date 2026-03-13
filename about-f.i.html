@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Fusion Interpreter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 70% 50%, #ff6a00 0%, #11002a 40%, #0b0b24 100%);
+      color: white;
+      width: 100%;
+      overflow-x: hidden !important;
+    }
+
+    body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    body::-webkit-scrollbar-thumb {
+      background: #ff6a00;
+      border-radius: 4px;
+    }
+
+    .nav-item {
+      position: relative;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .nav-item::after {
+      content: "";
+      position: absolute;
+      bottom: -3px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #ff6a00;
+      transition: width 0.3s ease-in-out;
+    }
+
+    .nav-item:hover::after {
+      width: 100%;
+    }
+
+    .image-hover:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 25px rgba(255, 106, 0, 0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-gradient {
+      background: linear-gradient(90deg, #ff007f, #ff6a00);
+      background-size: 200% auto;
+      transition: background-position 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-gradient:hover {
+      transform: scale(1.05);
+      background-position: right center;
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.5);
+    }
+
+    .callout-glow {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(8px);
+      border: 1px solid #ff29c0;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .callout-glow:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 25px rgba(255, 0, 140, 0.3);
+    }
+
+    .mission-btn, .callout-btn {
+      background: linear-gradient(90deg, #ff9800, #ff2970);
+      transition: all 0.4s ease;
+    }
+
+    .mission-btn:hover, .callout-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 0, 128, 0.4);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    section, header {
+      width: 100%;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="pt-10 px-6 sm:px-8 pb-6 flex justify-between items-center" data-aos="fade-down" data-aos-duration="800">
+    <div class="text-2xl font-bold flex items-center space-x-2">
+      <div class="w-5 h-1 bg-yellow-400 rounded-full"></div>
+      <span>Fusion Interpreter</span>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="px-6 sm:px-8 lg:px-20 min-h-screen grid lg:grid-cols-2 items-center gap-12">
+    <div class="max-w-xl" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
+      <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight">
+        We are a <span class="text-pink-500">results-driven</span><br />
+        Advertising Agency.
+      </h1>
+      <p class="mt-5 text-base lg:text-lg text-gray-300 leading-relaxed">
+        We help brands grow pipeline and revenue with LinkedIn or Meta advertising that delivers measurable results.
+      </p>
+      <a href="https://meet.brevo.com/fusioninterpreter/details" class="mt-8 inline-block btn-gradient px-6 py-3 rounded-full font-medium text-sm">
+        Book a Free Strategy Call →
+      </a>
+    </div>
+    <div class="flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="800" data-aos-delay="400">
+      <img src="assets/images/Untitled design (13).png" alt="Founder" class="rounded-full border-4 border-pink-400 shadow-2xl w-72 sm:w-80 image-hover" />
+    </div>
+  </section>
+
+  <!-- Comparison Section -->
+  <section class="px-6 sm:px-8 md:px-16 py-20 bg-[#0b0b24]">
+    <div class="max-w-6xl mx-auto text-center mb-12" data-aos="fade-up" data-aos-duration="800">
+      <h2 class="text-4xl font-extrabold text-white mb-4">Fusion Interpreter vs Other Agencies</h2>
+      <p class="text-gray-400 text-lg">See why brands choose us over traditional ad agencies</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <!-- Others -->
+      <div class="bg-[#1c1c30] p-8 rounded-2xl border border-gray-700" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
+        <h3 class="text-2xl font-semibold text-red-400 mb-4">Other Agencies ❌</h3>
+        <ul class="space-y-4 text-gray-300 text-base">
+          <li>🔸 Use generic marketing playbooks</li>
+          <li>🔸 Focus on vanity metrics (likes & impressions)</li>
+          <li>🔸 Lack platform-specific expertise</li>
+          <li>🔸 Poor communication & long response times</li>
+          <li>🔸 Charge high retainers with unclear ROI</li>
+          <li>🔸 Not much communication</li>
+        </ul>
+      </div>
+
+      <!-- Us -->
+      <div class="bg-gradient-to-br from-pink-600 to-yellow-500 p-1 rounded-2xl" data-aos="fade-left" data-aos-duration="800" data-aos-delay="400">
+        <div class="bg-[#0b0b24] p-8 rounded-[15px] h-full">
+          <h3 class="text-2xl font-semibold text-green-400 mb-4">Fusion Interpreter ✅</h3>
+          <ul class="space-y-4 text-gray-100 text-base">
+            <li>✅ Data-driven strategies tailored to your brand</li>
+            <li>✅ Focus on ROI, leads, and revenue</li>
+            <li>✅ Experts in Meta & LinkedIn Ads</li>
+            <li>✅ Fast communication & full transparency</li>
+            <li>✅ Flexible pricing with performance focus</li>
+            <li>✅ 2 weekly strategy calls</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="px-6 sm:px-8 md:px-16 py-24 grid lg:grid-cols-2 gap-12 items-center">
+    <div class="max-w-lg" data-aos="fade-right" data-aos-duration="800" data-aos-delay="200">
+      <h2 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-6">Our Mission</h2>
+      <p class="text-gray-300 text-lg leading-relaxed mb-4">
+        To empower people to achieve their most audacious goals through strategy, creativity, and technology.
+      </p>
+      <p class="text-gray-400 text-base leading-relaxed mb-8">
+        We deliver high-quality B2B leads and sales pipeline growth by combining smart data, bold design, and human-first thinking.
+      </p>
+      <a href="https://meet.brevo.com/fusioninterpreter/details" class="mission-btn text-white px-7 py-3 rounded-full font-semibold inline-block text-base">
+        Book a Free Strategy Call →
+      </a>
+    </div>
+    <div class="flex justify-center lg:justify-end" data-aos="fade-left" data-aos-duration="800" data-aos-delay="400">
+      <img src="assets/images/Untitled design (16).png" alt="Our Mission" class="rounded-xl shadow-lg" />
+    </div>
+  </section>
+
+  <!-- Strategy Callout -->
+  <section class="px-6 sm:px-8 md:px-16 py-20" data-aos="zoom-in" data-aos-duration="800">
+    <div class="callout-glow max-w-6xl mx-auto rounded-2xl p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="max-w-xl">
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
+          Get your free advertisement<br />Strategy Session now.
+        </h2>
+        <p class="text-gray-300 text-lg">
+          Get your questions answered with strategic recommendations.
+        </p>
+      </div>
+      <div class="flex flex-col gap-4 items-center md:items-end">
+        <a href="https://meet.brevo.com/fusioninterpreter/details" class="callout-btn text-white px-6 py-3 text-base font-semibold rounded-full inline-flex items-center gap-2">
+          Schedule a Free Strategy Session →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+  </script>
+</body>
+</html>

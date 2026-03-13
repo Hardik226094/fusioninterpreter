@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fusion Interpreter Strategy</title>
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6f8;
+      color: #333;
+    }
+
+    /* === Header === */
+    header {
+      text-align: center;
+      padding: 3rem 1rem 1rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      font-weight: 700;
+      color: #222;
+    }
+    header p {
+      font-size: 1.125rem;
+      color: #555;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    /* === Process Steps === */
+    .process-container {
+      max-width: 900px;
+      margin: 3rem auto 4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      padding: 0 1rem;
+    }
+    .step {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      flex: 1 1 320px;
+      max-width: 420px;
+      display: flex;
+      padding: 1.5rem;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .step-icon {
+      width: 64px;
+      height: 64px;
+      background: #e0e7ff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.1);
+      flex-shrink: 0;
+    }
+    .step-icon svg {
+      width: 32px;
+      height: 32px;
+      stroke: #4f46e5;
+      stroke-width: 2;
+      fill: none;
+    }
+    .step-content h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+      color: #222;
+    }
+    .step-content p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.4;
+    }
+
+    /* === Strategy Toggle Section === */
+    #fi-strategy-container {
+      background: #f9f9f9;
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+      margin-bottom: 4rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+    }
+    .fi-strategy-box {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .fi-toggle-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .fi-toggle {
+      display: flex;
+      background: #e0e0e0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .fi-toggle-button {
+      padding: 0.7rem 1.5rem;
+      border: none;
+      background: transparent;
+      font-weight: bold;
+      cursor: pointer;
+      color: #555;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    .fi-toggle-button.active {
+      background-color: #4f46e5;
+      color: white;
+    }
+    .fi-strategy-content {
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    .fi-strategy-content.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fi-strategy-content h2 {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+    .fi-strategy-content ul {
+      padding-left: 1.2rem;
+      color: #444;
+    }
+    .fi-strategy-content ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* === CTA Section === */
+    .cta {
+      text-align: center;
+      padding: 3rem 1rem 4rem;
+      background: #4f46e5;
+      color: white;
+      font-weight: 600;
+      border-radius: 0 0 12px 12px;
+      max-width: 900px;
+      margin: auto;
+    }
+    .cta h2 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+    .cta-button {
+      display: inline-block;
+      background: white;
+      color: #4f46e5;
+      padding: 0.75rem 2rem;
+      font-weight: 700;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 1.125rem;
+      transition: 0.3s ease;
+    }
+    .cta-button:hover,
+    .cta-button:focus {
+      background-color: #4338ca;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1 data-aos="fade-up">Our Process: From Idea to Success</h1>
+    <p data-aos="fade-up" data-aos-delay="100">
+      Every project is unique, and our process ensures that your vision is brought to life with clarity and precision. Here’s how we work step-by-step.
+    </p>
+  </header>
+
+  <!-- Our Process Section -->
+  <section class="process-container" role="list" aria-label="Project Process Steps">
+    <!-- Step 1 -->
+    <article class="step" data-aos="fade-right" role="listitem" tabindex="0">
+      <div class="step-icon">
+        <svg viewBox="0 0 64 64">
+          <circle cx="27" cy="27" r="14"/>
+          <line x1="38" y1="38" x2="50" y2="50"/>
+        </svg>
+      </div>
+      <div class="step-content">
+        <h3>Step 1: Discovery & Research</h3>
+        <p>We start by understanding your goals, audience, and challenges to create a strategy that is data-driven and effective.</p>
+      </div>
+    </article>
+
+    <!-- Step 2 -->
+    <article class="step" data-aos="fade-left" role="listitem" tabindex="0">
+      <div class="step-icon">
+        <svg viewBox="0 0 64 64">
+          <rect x="12" y="16" width="40" height="36" rx="6" ry="6"/>
+          <line x1="20" y1="8" x2="20" y2="20"/>
+          <line x1="44" y1="8" x2="44" y2="20"/>
+          <polyline points="22 36 28 42 42 28"/>
+        </svg>
+      </div>
+      <div class="step-content">
+        <h3>Step 2: Planning & Strategy</h3>
+        <p>Based on research, we develop a tailored marketing plan that aligns with your business objectives and budget.</p>
+      </div>
+    </article>
+
+    <!-- Step 3 -->
+    <article class="step" data-aos="fade-right" role="listitem" tabindex="0">
+      <div class="step-icon">
+        <svg viewBox="0 0 64 64">
+          <path d="M32 12 L42 32 L32 52 L22 32 Z"/>
+          <circle cx="32" cy="32" r="6"/>
+        </svg>
+      </div>
+      <div class="step-content">
+        <h3>Step 3: Execution & Optimization</h3>
+        <p>We launch campaigns with continuous monitoring and optimize based on insights to maximize ROI.</p>
+      </div>
+    </article>
+
+    <!-- Step 4 -->
+    <article class="step" data-aos="fade-left" role="listitem" tabindex="0">
+      <div class="step-icon">
+        <svg viewBox="0 0 64 64">
+          <rect x="14" y="34" width="6" height="16"/>
+          <rect x="28" y="26" width="6" height="24"/>
+          <rect x="42" y="18" width="6" height="32"/>
+        </svg>
+      </div>
+      <div class="step-content">
+        <h3>Step 4: Reporting & Scaling</h3>
+        <p>We provide transparent reporting and continually refine strategies to scale your success.</p>
+      </div>
+    </article>
+  </section>
+
+  <!-- Strategy Toggle -->
+  <section id="fi-strategy-container">
+    <div class="fi-strategy-box">
+      <div class="fi-toggle-wrapper">
+        <div class="fi-toggle">
+          <button id="fi-meta-btn" class="fi-toggle-button active">Meta Strategy</button>
+          <button id="fi-linkedin-btn" class="fi-toggle-button">LinkedIn Strategy</button>
+        </div>
+      </div>
+
+      <div class="fi-strategy-content active" id="fi-meta-content">
+        <h2>Meta Marketing Strategy</h2>
+        <ul>
+          <li>Precise audience targeting using Meta Pixel</li>
+          <li>Retargeting campaigns for warm traffic</li>
+          <li>Carousel and video ads for high engagement</li>
+          <li>A/B testing for creatives and CTAs</li>
+          <li>Lookalike audience campaigns to scale</li>
+          <li>Automated rules for budget optimization and bid adjustments</li>
+          <li>Using user-generated content for trust and social proof</li>
+          <li>Dynamic product ads for e-commerce growth</li>
+          <li>Ongoing analytics review for ROI improvement</li>
+        </ul>
+      </div>
+
+      <div class="fi-strategy-content" id="fi-linkedin-content">
+        <h2>LinkedIn Advertising Strategy</h2>
+        <ul>
+          <li>High-intent targeting by job titles and industries</li>
+          <li>Thought-leadership content to nurture leads</li>
+          <li>Lead gen forms directly in ads</li>
+          <li>Sponsored InMail for direct outreach</li>
+          <li>Retargeting decision-makers with demos</li>
+          <li>Connection and brand-building campaigns</li>
+          <li>A/B testing ad creatives and messaging</li>
+          <li>Consistent analysis for campaign scaling</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>Ready to elevate your marketing?</h2>
+    <a href="https://forms.gle/fAhtzbgtvWBjzgVV6" class="cta-button">Contact Us Today</a>
+  </section>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 800, once: true });
+
+    const metaBtn = document.getElementById('fi-meta-btn');
+    const linkedinBtn = document.getElementById('fi-linkedin-btn');
+    const metaContent = document.getElementById('fi-meta-content');
+    const linkedinContent = document.getElementById('fi-linkedin-content');
+
+    function toggleStrategy(isMeta) {
+      metaBtn.classList.toggle('active', isMeta);
+      linkedinBtn.classList.toggle('active', !isMeta);
+      metaContent.classList.toggle('active', isMeta);
+      linkedinContent.classList.toggle('active', !isMeta);
+    }
+
+    metaBtn.onclick = () => toggleStrategy(true);
+    linkedinBtn.onclick = () => toggleStrategy(false);
+  </script>
+</body>
+</html>
